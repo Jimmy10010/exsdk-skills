@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# Secrets & local configs
+.env
+.env.*
+*.local.json
+
+# Exported market data & logs
+*.csv
+*.parquet
+*.log
