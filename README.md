@@ -1,6 +1,6 @@
 # exsdk-skills
 
-面向 **易行量化（`exsdk`）** 的通用 Agent Skills 套件，严格基于官方完整文档（<https://skyzhi.com/docs/full.md>）构建，遵循开放 Agent Skills 目录规范，可直接用于 Claude Code、Codex、Cursor、Antigravity 等支持 `skills/` 的 AI 编程工具。
+面向 **易行量化（`exsdk`）** 的通用 Agent Skills 套件，严格基于官方完整文档（<https://skyzhi.com/llms-full.txt>）构建，遵循开放 Agent Skills 目录规范，可直接用于支持 `skills/` 的 AI 工具。
 
 ## 套件总览
 
@@ -16,7 +16,7 @@
 
 ## 安装与使用
 
-直接把下面这段话发给你的 AI 编程工具（Claude Code / Codex / Cursor / Antigravity 等），即可自动拉取并安装到对应目录：
+直接把下面这段话发给你的 AI 工具，即可自动拉取并安装到对应目录：
 
 ```text
 请帮我从 https://github.com/Jimmy10010/exsdk-skills 安装易行量化（exsdk）Agent Skills 套件到当前工具的 skills 目录。
@@ -49,5 +49,5 @@ python skills/exsdk-cli/scripts/exsdk_cli.py cancel-order "1:12345:1" --sim
 
 ## 文档基准
 
-- 官方参考文档：<https://skyzhi.com/docs/full.md>
+- 官方参考文档：<https://skyzhi.com/llms-full.txt>
 - 凭据安全约定：所有示例脚本均通过环境变量（`EXSDK_TOKEN`、`CTP_BROKER_ID`、`CTP_USER_ID`、`CTP_PASSWORD`、`CTP_FRONT_URL`、`CTP_APP_ID`、`CTP_AUTH_CODE`）读取凭据，不硬编码敏感信息。

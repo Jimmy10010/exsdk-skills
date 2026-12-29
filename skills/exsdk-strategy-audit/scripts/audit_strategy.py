@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Zero-dependency AST static safety auditor for exsdk Python strategies.
 
-Checks EX001-EX015 derived from https://skyzhi.com/docs/full.md.
+Checks EX001-EX015 derived from https://skyzhi.com/llms-full.txt.
 Supports single Python files or recursive directory scanning, with human-readable
 or `--json` output. Exits with code 1 if any CRITICAL finding or syntax error occurs.
 """

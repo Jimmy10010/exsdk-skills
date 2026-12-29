@@ -1,6 +1,6 @@
 # exsdk CTP 交易接口参考
 
-> 基于易行量化官方文档 `https://skyzhi.com/docs/full.md`。所有调用须在创建 `ExApi` 的同一线程内同步执行，不可在运行中的 `asyncio` 事件循环内直接调用。
+> 基于易行量化官方文档 `https://skyzhi.com/llms-full.txt`。所有调用须在创建 `ExApi` 的同一线程内同步执行，不可在运行中的 `asyncio` 事件循环内直接调用。
 
 ## `CtpAccount`
 

@@ -1,6 +1,6 @@
 # exsdk 历史数据下载与换月接口参考
 
-> 基于易行量化官方文档 `https://skyzhi.com/docs/full.md`。
+> 基于易行量化官方文档 `https://skyzhi.com/llms-full.txt`。
 
 ## `api.tools.download_kline_data`
 

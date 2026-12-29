@@ -1,6 +1,6 @@
 # exsdk 策略安全审计规则清单（EX001–EX015）
 
-> 所有规则均来源于易行量化官方文档 `https://skyzhi.com/docs/full.md` 的真实接口约束与常见坑点。
+> 所有规则均来源于易行量化官方文档 `https://skyzhi.com/llms-full.txt` 的真实接口约束与常见坑点。
 
 ## CRITICAL（高危问题）
 

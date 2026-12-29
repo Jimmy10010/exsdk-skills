@@ -1,6 +1,6 @@
 # exsdk 行情与合约接口参考
 
-> 基于易行量化官方文档 `https://skyzhi.com/docs/full.md`。所有方法须在创建 `ExApi` 的同一线程内同步调用，不可在运行中的 `asyncio` 事件循环中直接调用。
+> 基于易行量化官方文档 `https://skyzhi.com/llms-full.txt`。所有方法须在创建 `ExApi` 的同一线程内同步调用，不可在运行中的 `asyncio` 事件循环中直接调用。
 
 ## ExApi 生命周期与更新循环
 
