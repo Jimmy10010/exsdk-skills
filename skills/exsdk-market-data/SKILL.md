@@ -4,7 +4,7 @@ description: >-
   易行量化（exsdk）环境安装检查、期货/期权/9999主力连续合约查询、实时行情（Quote/Tick）与固定窗口 K 线（watch_kline）技术指标开发。
   当用户询问 exsdk 安装配置、EXSDK_TOKEN、query_symbols、query_symbol_info、query_cont_history、watch_quote、watch_tick、watch_kline、poll() 更新循环、K 线指标/信号提醒脚本，或排查行情无更新、K 线 NaN/补齐行问题时使用。
   Use for exsdk environment setup, contract discovery, realtime quotes/ticks, K-line windows, and indicator signal scripts.
-  不用于批量下载历史 K 线（请用 exsdk-history-data）、CTP 账户下单撤单（请用 exsdk-ctp-trading）或存量策略静态安全审计（请用 exsdk-strategy-audit）。
+  不用于直接命令行一键查询（请用 exsdk-cli）、批量下载历史 K 线（请用 exsdk-history-data）、CTP 账户下单撤单（请用 exsdk-ctp-trading）或存量策略静态安全审计（请用 exsdk-strategy-audit）。
 ---
 
 # 易行量化（exsdk）实时行情、K 线与环境开发

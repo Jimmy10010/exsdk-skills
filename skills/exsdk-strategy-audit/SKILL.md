@@ -4,7 +4,7 @@ description: >-
   易行量化（exsdk）策略脚本静态安全审计与实盘前隐患核查。
   当用户要求审查、审计、体检、排查 exsdk 策略代码中的 bug 或实盘风险（如硬编码凭据、9999主连下单、UNKNOWN重发、while api.poll(5)、asyncio误用、K线补齐行未过滤、只读Mapping误用、cancel_order错传order_sys_id等）时使用。
   Use for auditing, reviewing, and pre-live safety checking exsdk Python strategy scripts with static AST analysis and manual checklists.
-  不用于从零编写新行情脚本（请用 exsdk-market-data）、历史下载（请用 exsdk-history-data）或新建交易脚本（请用 exsdk-ctp-trading）。
+  不用于直接命令行执行行情或交易操作（请用 exsdk-cli）、从零编写新行情脚本（请用 exsdk-market-data）、历史下载（请用 exsdk-history-data）或新建交易脚本（请用 exsdk-ctp-trading）。
 ---
 
 # 易行量化（exsdk）策略代码安全审计

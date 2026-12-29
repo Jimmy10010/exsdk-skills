@@ -4,7 +4,7 @@ description: >-
   易行量化（exsdk）历史 K 线批量下载、长区间分页拼接去重、9999主力连续换月记录导出与外部回测数据准备。
   当用户询问 download_kline_data、批量下载期货/期权/主连历史 K 线、分页截断拼接、query_cont_history 换月记录、导出 CSV/Parquet 供回测使用，或断线缺口补拉历史 K 线时使用。
   Use for exsdk historical K-line batch download, pagination stitching, continuous rollover history export, and backtest dataset preparation.
-  不用于实时行情/K线订阅（请用 exsdk-market-data）、CTP 下单撤单（请用 exsdk-ctp-trading）或策略静态安全审计（请用 exsdk-strategy-audit）。
+  不用于直接命令行一键下载（请用 exsdk-cli）、实时行情/K线订阅（请用 exsdk-market-data）、CTP 下单撤单（请用 exsdk-ctp-trading）或策略静态安全审计（请用 exsdk-strategy-audit）。
 ---
 
 # 易行量化（exsdk）历史 K 线下载与回测数据准备

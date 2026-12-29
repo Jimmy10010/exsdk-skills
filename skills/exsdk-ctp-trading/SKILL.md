@@ -4,7 +4,7 @@ description: >-
   易行量化（exsdk）CTP 穿透式账户直连、资金/持仓/订单/成交观察、普通投机限价委托与撤单、状态跟踪及断线/重启恢复开发。
   当用户询问 CtpAccount、CTP 前置配置、is_production_mode、trading_status、watch_account、watch_position、watch_order、watch_trade、insert_order、cancel_order、上期所平今平昨、TradingResult（SUBMITTED/REJECTED/UNKNOWN）、断线恢复或实盘交易脚本编写时使用。
   Use for exsdk CTP account connection, position/order/trade watches, limit order insertion/cancellation, order lifecycle tracking, and reconnect recovery.
-  不用于纯行情/K线指标（请用 exsdk-market-data）、历史 K 线下载（请用 exsdk-history-data）或独立静态安全审计（请用 exsdk-strategy-audit）。
+  不用于直接命令行一键查账户或下单（请用 exsdk-cli）、纯行情/K线指标（请用 exsdk-market-data）、历史 K 线下载（请用 exsdk-history-data）或独立静态安全审计（请用 exsdk-strategy-audit）。
 ---
 
 # 易行量化（exsdk）CTP 账户与交易开发

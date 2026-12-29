@@ -4,10 +4,11 @@
 
 ## 套件总览
 
-仓库按量化开发工作流拆分为 4 个独立自包含的 Skill，按需渐进加载，避免上下文冗余：
+仓库按量化开发工作流拆分为 5 个独立自包含的 Skill，按需渐进加载，避免上下文冗余：
 
 | Skill | 适用场景 | 附带脚本 / 示例 |
 | --- | --- | --- |
+| [`exsdk-cli`](./skills/exsdk-cli/SKILL.md) | 统一命令行工具：单行命令直接查合约/主连、看实时 Quote/Tick/K 线、分页下历史数据、查 CTP 资金/持仓/委托/成交、下单撤单、环境诊断与策略审计（全命令支持 `--json`） | `scripts/exsdk_cli.py`（15 子命令单文件 CLI） |
 | [`exsdk-market-data`](./skills/exsdk-market-data/SKILL.md) | 环境安装排查、合约与 `9999` 主连查询、实时快照（`Quote`）/成交行情（`Tick`）、固定窗口 K 线（`watch_kline`）与技术指标信号脚本 | `scripts/check_env.py`（环境诊断）<br>`examples/kline_ma_signal.py`（完成 K 线均线提醒） |
 | [`exsdk-history-data`](./skills/exsdk-history-data/SKILL.md) | 历史 K 线批量下载（`download_kline_data`）、长区间分页拼接去重、`query_cont_history` 换月记录与回测数据导出 | `examples/download_kline_paginated.py`（分页下载与换月导出） |
 | [`exsdk-ctp-trading`](./skills/exsdk-ctp-trading/SKILL.md) | `CtpAccount` 本地直连、资金/持仓/订单/成交只读观察、普通投机限价委托与撤单、状态跟踪及断线/重启对账 | `examples/ctp_readonly_monitor.py`（只读账户监控）<br>`examples/ctp_limit_order_lifecycle.py`（限价下单跟踪与撤单） |
@@ -29,16 +30,29 @@ npx skills add Jimmy10010/exsdk-skills
 - **Codex / Antigravity**：复制到 `.agents/skills/`
 - **Cursor**：复制到 `.cursor/skills/`
 
-## 配套命令行脚本（零外部依赖）
+## 配套命令行工具（零额外依赖）
 
-仅依赖 Python 标准库，可直接运行：
+`exsdk-cli` 提供单文件统一命令行入口，所有子命令支持 `--json` 严格 JSON 输出：
 
 ```bash
-# 1. 诊断当前 Python 环境是否满足 exsdk 要求（CPython 3.12-3.15 / 64位 / 架构 / EXSDK_TOKEN）
-python skills/exsdk-market-data/scripts/check_env.py
+# 查看全部子命令帮助
+python skills/exsdk-cli/scripts/exsdk_cli.py --help
 
-# 2. 对已有 exsdk 策略脚本做静态安全审计（支持单文件或目录，支持 --json）
-python skills/exsdk-strategy-audit/scripts/audit_strategy.py path/to/your_strategy.py
+# 本地诊断与策略安全审计（无需联网）
+python skills/exsdk-cli/scripts/exsdk_cli.py env --json
+python skills/exsdk-cli/scripts/exsdk_cli.py audit path/to/your_strategy.py
+
+# 合约查询、实时快照、K 线与历史分页下载（需 EXSDK_TOKEN）
+python skills/exsdk-cli/scripts/exsdk_cli.py symbols -c FUTURE -e SHFE --main
+python skills/exsdk-cli/scripts/exsdk_cli.py quote SHFE.au9999 --json
+python skills/exsdk-cli/scripts/exsdk_cli.py kline SHFE.au9999 -p 15m --tail 20
+python skills/exsdk-cli/scripts/exsdk_cli.py history SHFE.au9999 -p 1m --start 20260901 --end 20260930 -o au_1m.csv
+
+# CTP 账户查询与限价委托/撤单（需 EXSDK_TOKEN + CTP_* 环境变量）
+python skills/exsdk-cli/scripts/exsdk_cli.py account --sim --json
+python skills/exsdk-cli/scripts/exsdk_cli.py positions --sim --nonzero
+python skills/exsdk-cli/scripts/exsdk_cli.py insert-order SHFE.rb2610 -d BUY -o OPEN -v 1 -p 3500 --align-tick --sim
+python skills/exsdk-cli/scripts/exsdk_cli.py cancel-order "1:12345:1" --sim
 ```
 
 ## 文档基准
