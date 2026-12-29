@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import ast
+import contextlib
 import importlib
 import importlib.metadata
 import json
@@ -68,8 +69,12 @@ def sanitize_json(obj: Any) -> Any:
     return str(obj)
 
 
+_JSON_OUT = None
+
+
 def emit_json(payload: Any) -> None:
-    print(json.dumps(sanitize_json(payload), ensure_ascii=False, indent=2, allow_nan=False))
+    target = _JSON_OUT if _JSON_OUT is not None else sys.stdout
+    print(json.dumps(sanitize_json(payload), ensure_ascii=False, indent=2, allow_nan=False), file=target)
 
 
 def fmt_ts_ms(ts_ms: int | None) -> str:
@@ -1446,19 +1451,28 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    global _JSON_OUT
     parser = build_parser()
     args = parser.parse_args(argv)
+    use_json = bool(getattr(args, "json", False))
+    prev_out = _JSON_OUT
+    if use_json:
+        _JSON_OUT = sys.stdout
+    ctx = contextlib.redirect_stdout(sys.stderr) if use_json else contextlib.nullcontext()
     try:
-        return int(args.func(args))
+        with ctx:
+            return int(args.func(args))
     except KeyboardInterrupt:
         print("Interrupted by user.", file=sys.stderr)
         return 130
     except Exception as exc:  # noqa: BLE001
-        if getattr(args, "json", False):
+        if use_json:
             emit_json({"error": type(exc).__name__, "message": str(exc)})
         else:
             print(f"[{type(exc).__name__}] {exc}", file=sys.stderr)
         return 1
+    finally:
+        _JSON_OUT = prev_out
 
 
 if __name__ == "__main__":
