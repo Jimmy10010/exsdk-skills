@@ -16,14 +16,6 @@
 
 ## 安装与使用
 
-### 方式一：通过 CLI 安装（推荐）
-
-```bash
-npx skills add Jimmy10010/exsdk-skills
-```
-
-### 方式二：通过文字描述让 AI 自动安装
-
 直接把下面这段话发给你的 AI 编程工具（Claude Code / Codex / Cursor / Antigravity 等），即可自动拉取并安装到对应目录：
 
 ```text
