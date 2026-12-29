@@ -22,13 +22,13 @@
 npx skills add Jimmy10010/exsdk-skills
 ```
 
-### 方式二：手动复制到项目的 Skills 目录
+### 方式二：通过文字描述让 AI 自动安装
 
-每个 Skill 均完全自包含，可复制全部或按需复制单个子目录到你使用的 AI 工具目录：
+直接把下面这段话发给你的 AI 编程工具（Claude Code / Codex / Cursor / Antigravity 等），即可自动拉取并安装到对应目录：
 
-- **Claude Code**：复制到 `.claude/skills/`（或全局 `~/.claude/skills/`）
-- **Codex / Antigravity**：复制到 `.agents/skills/`
-- **Cursor**：复制到 `.cursor/skills/`
+```text
+请帮我从 https://github.com/Jimmy10010/exsdk-skills 安装易行量化（exsdk）Agent Skills 套件到当前工具的 skills 目录。
+```
 
 ## 配套命令行工具（零额外依赖）
 
